@@ -88,7 +88,10 @@ class VideoGenerator {
       const definitionLines = this.wrapText(definition, this.VIDEO_WIDTH - 2 * this.WHITE_BOX_MARGIN, fontSize);
       const exampleLines = this.wrapText(sentence, this.VIDEO_WIDTH - 2 * this.WHITE_BOX_MARGIN, fontSize);
       
-      let yPos = this.WHITE_BOX_Y + 40;
+      const totalLines = definitionLines.length + exampleLines.length + 1; // +1 for spacing
+      const totalTextHeight = totalLines * fontSize * 1.2;
+      let yPos = this.WHITE_BOX_Y + (this.WHITE_BOX_HEIGHT - totalTextHeight) / 2;
+      
       let drawTextCommands = [];
       
       // Add definition text in blue color
@@ -96,7 +99,7 @@ class VideoGenerator {
         drawTextCommands.push(`drawtext=fontfile=./body.ttf:text='${line}':x=${this.WHITE_BOX_MARGIN + 20}:y=${yPos + (index * fontSize * 1.2)}:fontsize=${fontSize}:fontcolor=#2563eb`);
       });
       
-      yPos += (definitionLines.length * fontSize * 1.2) + 30;
+      yPos += (definitionLines.length * fontSize * 1.2) + (fontSize * 1.2);
       
       // Add example text in dark color
       exampleLines.forEach((line, index) => {
